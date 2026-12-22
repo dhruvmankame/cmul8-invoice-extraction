@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewChangeRecord",
+  "type": "object",
+  "required": ["task_id", "document_id", "page", "field", "action", "before", "after"],
+  "properties": {
+    "task_id": { "type": ["integer", "string"] },
+    "proposal_id": { "type": ["string", "null"] },
+    "document_id": { "type": "string" },
+    "page": { "type": "integer", "minimum": 1 },
+    "field": { "type": "string" },
+    "action": { "enum": ["accepted", "rejected", "corrected", "added"] },
+    "before": { "type": ["object", "null"] },
+    "after": { "type": ["object", "null"] }
+  }
+}

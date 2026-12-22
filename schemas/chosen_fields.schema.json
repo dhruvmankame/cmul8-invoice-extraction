@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ChosenFieldsConfig",
+  "type": "object",
+  "required": ["version", "dataset", "fields"],
+  "properties": {
+    "version": { "type": "string" },
+    "dataset": { "type": "string" },
+    "fields": {
+      "type": "array",
+      "minItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["name", "inv_cdip_label", "value_type", "normalization", "rationale"],
+        "properties": {
+          "name": {
+            "enum": [
+              "invoice_number",
+              "purchase_order_number",
+              "invoice_date",
+              "due_date",
+              "amount_due",
+              "total_amount",
+              "total_tax"
+            ]
+          },
+          "inv_cdip_label": { "type": "string" },
+          "value_type": { "enum": ["string", "date", "currency"] },
+          "normalization": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}

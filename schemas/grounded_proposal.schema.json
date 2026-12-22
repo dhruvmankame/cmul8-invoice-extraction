@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GroundedProposal",
+  "type": "object",
+  "required": [
+    "proposal_id",
+    "document_id",
+    "field",
+    "value",
+    "page",
+    "box",
+    "page_width",
+    "page_height",
+    "model_version"
+  ],
+  "properties": {
+    "proposal_id": { "type": "string", "minLength": 1 },
+    "document_id": { "type": "string", "minLength": 1 },
+    "field": {
+      "enum": [
+        "invoice_number",
+        "purchase_order_number",
+        "invoice_date",
+        "due_date",
+        "total_amount",
+        "total_tax"
+      ]
+    },
+    "value": { "type": "string", "minLength": 1 },
+    "normalized_value": { "type": ["string", "null"] },
+    "page": { "type": "integer", "minimum": 1 },
+    "box": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "number", "minimum": 0 }
+    },
+    "page_width": { "type": "integer", "minimum": 1 },
+    "page_height": { "type": "integer", "minimum": 1 },
+    "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "model_version": { "type": "string", "minLength": 1 }
+  }
+}

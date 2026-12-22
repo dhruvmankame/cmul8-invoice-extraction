@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FrozenSplitManifest",
+  "type": "object",
+  "required": [
+    "version",
+    "dataset",
+    "created_at_utc",
+    "random_seed",
+    "selection_method",
+    "grouping_method",
+    "counts",
+    "dev_ids",
+    "test_ids",
+    "documents"
+  ],
+  "properties": {
+    "version": { "type": "string" },
+    "dataset": { "type": "string" },
+    "created_at_utc": { "type": "string" },
+    "random_seed": { "type": "integer" },
+    "selection_method": { "type": "string" },
+    "grouping_method": { "type": "string" },
+    "counts": {
+      "type": "object",
+      "required": ["total", "dev", "test", "groups_total", "groups_dev", "groups_test"],
+      "properties": {
+        "total": { "const": 350 },
+        "dev": { "const": 200 },
+        "test": { "const": 150 },
+        "groups_total": { "type": "integer", "minimum": 1 },
+        "groups_dev": { "type": "integer", "minimum": 1 },
+        "groups_test": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "dev_ids": {
+      "type": "array",
+      "minItems": 200,
+      "maxItems": 200,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "test_ids": {
+      "type": "array",
+      "minItems": 150,
+      "maxItems": 150,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "documents": {
+      "type": "array",
+      "minItems": 350,
+      "maxItems": 350,
+      "items": {
+        "type": "object",
+        "required": ["id", "split", "group_id", "stratum", "fileurl"],
+        "properties": {
+          "id": { "type": "string" },
+          "split": { "enum": ["dev", "test"] },
+          "group_id": { "type": "string" },
+          "stratum": { "type": "string" },
+          "collection": { "type": "string" },
+          "pages": { "type": ["integer", "null"] },
+          "document_date": { "type": ["string", "null"] },
+          "fileurl": { "type": "string", "format": "uri" }
+        }
+      }
+    }
+  }
+}
