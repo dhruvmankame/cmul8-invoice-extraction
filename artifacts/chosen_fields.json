@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "dataset": "INV-CDIP (350 labeled documents)",
+  "fields": [
+    {
+      "name": "invoice_number",
+      "inv_cdip_label": "invoice_number",
+      "value_type": "string",
+      "normalization": "Trim whitespace; preserve alphanumeric/hyphen characters; uppercase ASCII letters.",
+      "rationale": "Primary document identifier; tests OCR character fidelity on noisy scans and disambiguation from PO or account numbers."
+    },
+    {
+      "name": "purchase_order_number",
+      "inv_cdip_label": "purchase_order",
+      "value_type": "string",
+      "normalization": "Trim whitespace; preserve alphanumeric/hyphen characters; uppercase ASCII letters.",
+      "rationale": "Secondary reference ID frequently positioned near invoice_number; evaluates key-value spatial association and absence handling."
+    },
+    {
+      "name": "invoice_date",
+      "inv_cdip_label": "invoice_date",
+      "value_type": "date",
+      "normalization": "ISO-8601 YYYY-MM-DD when unambiguous; otherwise trimmed raw text logged for review.",
+      "rationale": "Core accounting date; tests date parsing across varied historical formats and separation from received-stamp or due dates."
+    },
+    {
+      "name": "due_date",
+      "inv_cdip_label": "due_date",
+      "value_type": "date",
+      "normalization": "ISO-8601 YYYY-MM-DD when unambiguous; null when absent.",
+      "rationale": "Frequently absent on scanned invoices; directly tests precision and honest null prediction without hallucination."
+    },
+    {
+      "name": "total_amount",
+      "inv_cdip_label": "total_amount",
+      "value_type": "currency",
+      "normalization": "Decimal string with two fractional digits (e.g. '110.00'), stripping currency symbols and thousands separators.",
+      "rationale": "Highest-value financial field; tests disambiguation among repeated line-item amounts, subtotals, and grand totals."
+    },
+    {
+      "name": "total_tax",
+      "inv_cdip_label": "total_tax",
+      "value_type": "currency",
+      "normalization": "Decimal string with two fractional digits (e.g. '10.00'); null when absent.",
+      "rationale": "Often small, zero, or omitted; enables arithmetic consistency checks (subtotal + tax = total) and tests sparse-field recall."
+    }
+  ],
+  "excluded_fields": [
+    {
+      "name": "amount_due",
+      "reason": "Frequently duplicates total_amount on historical single-page invoices with no prior balance/credits; selecting the other 6 fields exceeds the 5-field minimum while keeping field definitions cleanly separated."
+    }
+  ]
+}
