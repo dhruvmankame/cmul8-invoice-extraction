@@ -1,0 +1,15 @@
+<View>
+  <Header value="Campus Invoice Field Review (INV-CDIP)"/>
+  <Image name="image" value="$image" zoom="true" zoomControl="true"/>
+  <RectangleLabels name="label" toName="image">
+    <Label value="invoice_number" background="#1f77b4"/>
+    <Label value="purchase_order_number" background="#ff7f0e"/>
+    <Label value="invoice_date" background="#2ca02c"/>
+    <Label value="due_date" background="#d62728"/>
+    <Label value="total_amount" background="#9467bd"/>
+    <Label value="total_tax" background="#8c564b"/>
+  </RectangleLabels>
+  <TextArea name="transcription" toName="image"
+            editable="true" perRegion="true" required="false"
+            maxSubmissions="1" rows="1" placeholder="Normalized or transcribed value"/>
+</View>

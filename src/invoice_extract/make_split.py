@@ -32,7 +32,7 @@ def fetch_ucsf_metadata(doc_ids: list[str], batch_size: int = 25) -> dict[str, d
 
     for i in range(0, len(doc_ids), batch_size):
         batch = doc_ids[i : i + batch_size]
-        query = "id:(" + " ".join(batch) + ")"
+        query = "id:(" + " OR ".join(batch) + ")"
         resp = session.get(
             SOLR_URL,
             params={

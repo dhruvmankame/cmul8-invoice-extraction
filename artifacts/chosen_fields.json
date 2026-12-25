@@ -1,53 +1,54 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "dataset": "INV-CDIP (350 labeled documents)",
   "fields": [
     {
       "name": "invoice_number",
-      "inv_cdip_label": "invoice_number",
+      "inv_cdip_label": "Invoice_number",
       "value_type": "string",
-      "normalization": "Trim whitespace; preserve alphanumeric/hyphen characters; uppercase ASCII letters.",
-      "rationale": "Primary document identifier; tests OCR character fidelity on noisy scans and disambiguation from PO or account numbers."
+      "normalization": "Trim whitespace; strip leading punctuation/hash; uppercase ASCII letters.",
+      "rationale": "Primary document identifier (192 occurrences in dev); tests OCR fidelity on noisy scans and disambiguation from PO or account numbers."
     },
     {
       "name": "purchase_order_number",
-      "inv_cdip_label": "purchase_order",
+      "inv_cdip_label": "Purchase_order",
       "value_type": "string",
-      "normalization": "Trim whitespace; preserve alphanumeric/hyphen characters; uppercase ASCII letters.",
-      "rationale": "Secondary reference ID frequently positioned near invoice_number; evaluates key-value spatial association and absence handling."
+      "normalization": "Trim whitespace; strip leading punctuation/hash; uppercase ASCII letters.",
+      "rationale": "Secondary reference ID (46 occurrences in dev) often near invoice_number; evaluates key-value spatial association and absence handling."
     },
     {
       "name": "invoice_date",
-      "inv_cdip_label": "invoice_date",
+      "inv_cdip_label": "Invoice_date",
       "value_type": "date",
-      "normalization": "ISO-8601 YYYY-MM-DD when unambiguous; otherwise trimmed raw text logged for review.",
-      "rationale": "Core accounting date; tests date parsing across varied historical formats and separation from received-stamp or due dates."
+      "normalization": "ISO-8601 YYYY-MM-DD when unambiguous (2-digit historical years mapped to 19xx when >= 30 else 20xx); otherwise trimmed raw string.",
+      "rationale": "Core accounting date (196 occurrences in dev); tests date parsing across historical formats and separation from received-stamp or due dates."
     },
     {
       "name": "due_date",
       "inv_cdip_label": "due_date",
       "value_type": "date",
       "normalization": "ISO-8601 YYYY-MM-DD when unambiguous; null when absent.",
-      "rationale": "Frequently absent on scanned invoices; directly tests precision and honest null prediction without hallucination."
+      "rationale": "Sparse field (25 occurrences in dev); directly tests precision and honest null prediction without hallucination."
     },
     {
       "name": "total_amount",
       "inv_cdip_label": "total_amount",
       "value_type": "currency",
       "normalization": "Decimal string with two fractional digits (e.g. '110.00'), stripping currency symbols and thousands separators.",
-      "rationale": "Highest-value financial field; tests disambiguation among repeated line-item amounts, subtotals, and grand totals."
+      "rationale": "Primary financial figure (119 occurrences in dev); tests disambiguation among repeated line-item amounts, subtotals, and grand totals."
     },
     {
       "name": "total_tax",
-      "inv_cdip_label": "total_tax",
+      "inv_cdip_label": "total_tax_amount",
       "value_type": "currency",
       "normalization": "Decimal string with two fractional digits (e.g. '10.00'); null when absent.",
-      "rationale": "Often small, zero, or omitted; enables arithmetic consistency checks (subtotal + tax = total) and tests sparse-field recall."
+      "rationale": "Sparse financial field (47 occurrences in dev); enables arithmetic consistency checks (subtotal + tax = total) and tests small-amount recall."
     }
   ],
   "excluded_fields": [
     {
       "name": "amount_due",
+      "inv_cdip_label": "amount_due",
       "reason": "Frequently duplicates total_amount on historical single-page invoices with no prior balance/credits; selecting the other 6 fields exceeds the 5-field minimum while keeping field definitions cleanly separated."
     }
   ]

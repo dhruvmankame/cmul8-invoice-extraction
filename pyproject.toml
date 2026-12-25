@@ -1,14 +1,16 @@
 [project]
 name = "cmul8-invoice-extraction"
-version = "0.1.0"
+version = "0.2.0"
 description = "CMUL8 AI Engineering Interview Assignment: Invoice Understanding and Extraction on INV-CDIP"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "jsonschema>=4.23.0",
+    "numpy>=1.26.0",
     "pillow>=10.4.0",
     "pypdfium2>=4.30.0",
     "requests>=2.32.3",
+    "scikit-learn>=1.5.0",
 ]
 
 [project.optional-dependencies]
@@ -22,6 +24,12 @@ inv-make-split = "invoice_extract.make_split:main"
 inv-verify-split = "invoice_extract.split:main"
 inv-validate-contracts = "invoice_extract.contracts:main"
 inv-download = "invoice_extract.download:main"
+inv-run-baseline = "invoice_extract.pipeline:main_baseline"
+inv-train-improved = "invoice_extract.improved:main_train"
+inv-run-improved = "invoice_extract.pipeline:main_improved"
+inv-evaluate = "invoice_extract.evaluate:main"
+inv-ls-import = "invoice_extract.label_studio:main_export_import"
+inv-ls-diff = "invoice_extract.label_studio:main_diff"
 
 [build-system]
 requires = ["hatchling>=1.25.0"]

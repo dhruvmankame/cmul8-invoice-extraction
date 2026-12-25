@@ -7,6 +7,7 @@ import json
 import time
 from pathlib import Path
 import requests
+import urllib3
 from invoice_extract.split import DEFAULT_MANIFEST, load_frozen_split
 
 
@@ -30,6 +31,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=Path("data/pdfs"))
     parser.add_argument("--limit", type=int, default=0, help="Optional limit for quick smoke tests.")
     parser.add_argument("--delay", type=float, default=0.15, help="Polite delay between requests (s).")
+    parser.add_argument("--insecure", action="store_true", help="Skip TLS verification if UCSF cert is expired.")
     args = parser.parse_args()
 
     split = load_frozen_split(args.manifest)
@@ -40,11 +42,15 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     session = requests.Session()
     session.headers.update({"User-Agent": "cmul8-invoice-extraction/0.1 (research)"})
+    if args.insecure:
+        urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+        session.verify = False
 
     summary = {"split": args.split, "manifest_sha256": split.manifest_sha256, "downloaded": 0, "cached": 0, "errors": []}
     for doc_id in doc_ids:
         doc = split.documents_by_id[doc_id]
-        res = download_pdf(doc_id, doc["fileurl"], args.out_dir / f"{doc_id}.pdf", session)
+        s3_url = f"https://ucsf-idl-dataset.s3.amazonaws.com/{doc_id[0]}/{doc_id[1]}/{doc_id[2]}/{doc_id[3]}/{doc_id}/{doc_id}.pdf"
+        res = download_pdf(doc_id, s3_url, args.out_dir / f"{doc_id}.pdf", session)
         if res["status"] in ("downloaded", "cached"):
             summary[res["status"]] += 1
         else:
