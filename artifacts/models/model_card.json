@@ -1,0 +1,18 @@
+{
+  "model_version": "improved_layout_reranker_v2",
+  "architecture": "6x scikit-learn LogisticRegression candidate rerankers + 5-fold CV F1 thresholds over 14 geometric/lexical/rank features",
+  "total_parameters": 90,
+  "parameter_cap": 4000000000,
+  "within_cap": true,
+  "license": "BSD-3-Clause (scikit-learn) + Apache-2.0 (Tesseract OCR)",
+  "trained_on_split": "dev_only (200 docs)",
+  "manifest_sha256": "591ee76a6c5dc27aa0b03c62da88243420f87493035e39b9cefe4ddd707941ab",
+  "thresholds": {
+    "invoice_number": 0.6,
+    "purchase_order_number": 0.6,
+    "invoice_date": 0.375,
+    "due_date": 0.375,
+    "total_amount": 0.375,
+    "total_tax": 0.55
+  }
+}

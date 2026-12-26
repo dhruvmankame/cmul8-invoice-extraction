@@ -1,0 +1,11 @@
+{
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_version": "qwen2_5_vl_3b_tesseract_grounded_v1",
+  "total_parameters": 3754622976,
+  "parameter_cap": 4000000000,
+  "within_cap": true,
+  "license": "Apache-2.0 (Qwen2.5-VL-3B-Instruct) + Apache-2.0 (Tesseract OCR)",
+  "gpu": "Tesla T4",
+  "precision": "float16",
+  "grounding": "Tesseract word-level OCR span matching (exact normalized -> alphanumeric -> fuzzy)"
+}

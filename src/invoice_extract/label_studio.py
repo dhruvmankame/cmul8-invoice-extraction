@@ -109,8 +109,21 @@ def parse_ls_regions(result_list: list[dict], width: int, height: int) -> dict[s
     return regions
 
 
-def diff_label_studio_review(reviewed_export: list[dict], iou_same: float = 0.95) -> list[dict]:
+def diff_label_studio_review(
+    reviewed_export: list[dict],
+    iou_same: float = 0.95,
+    import_tasks: list[dict] | None = None,
+) -> list[dict]:
     """Compare original predictions vs. reviewer annotations to produce audit change records."""
+    import_lookup: dict[tuple[str, int], list[dict]] = {}
+    if import_tasks:
+        for it in import_tasks:
+            idata = it.get("data") or {}
+            key = (idata.get("document_id", ""), int(idata.get("page", 1)))
+            ipreds = it.get("predictions") or []
+            if ipreds and isinstance(ipreds[0], dict):
+                import_lookup[key] = ipreds[0].get("result", [])
+
     changes: list[dict] = []
     for task in reviewed_export:
         task_id = task.get("id", "unknown")
@@ -125,11 +138,36 @@ def diff_label_studio_review(reviewed_export: list[dict], iou_same: float = 0.95
         if not annos:
             continue
 
-        before_regions = parse_ls_regions(preds[0].get("result", []) if preds else [], w, h)
+        if preds and isinstance(preds[0], dict):
+            raw_before = preds[0].get("result", [])
+        else:
+            raw_before = import_lookup.get((doc_id, page), [])
+
+        before_regions = parse_ls_regions(raw_before, w, h)
         after_regions = parse_ls_regions(annos[-1].get("result", []), w, h)
 
+        matched_after: set[str] = set()
         for rid, b in before_regions.items():
-            if rid not in after_regions:
+            a = after_regions.get(rid)
+            matched_aid = rid if a is not None else None
+            if a is None:
+                # Fallback match if Label Studio regenerated region IDs on save
+                best_score = -1.0
+                for aid, cand in after_regions.items():
+                    if aid in matched_after:
+                        continue
+                    if cand["field"] != b["field"]:
+                        continue
+                    iou = compute_iou(b["box"], cand["box"]) if (b["box"] and cand["box"]) else 0.0
+                    same_v = (b["value"] or "").strip() == (cand["value"] or "").strip()
+                    if iou >= 0.30 or same_v:
+                        score = iou + (0.5 if same_v else 0.0)
+                        if score > best_score:
+                            best_score = score
+                            a = cand
+                            matched_aid = aid
+
+            if a is None:
                 changes.append(
                     {
                         "task_id": task_id,
@@ -143,10 +181,11 @@ def diff_label_studio_review(reviewed_export: list[dict], iou_same: float = 0.95
                     }
                 )
             else:
-                a = after_regions[rid]
+                assert matched_aid is not None
+                matched_after.add(matched_aid)
                 same_field = b["field"] == a["field"]
                 same_val = (b["value"] or "").strip() == (a["value"] or "").strip()
-                same_box = b["box"] and a["box"] and compute_iou(b["box"], a["box"]) >= iou_same
+                same_box = bool(b["box"] and a["box"] and compute_iou(b["box"], a["box"]) >= iou_same)
                 action = "accepted" if (same_field and same_val and same_box) else "corrected"
                 changes.append(
                     {
@@ -161,8 +200,8 @@ def diff_label_studio_review(reviewed_export: list[dict], iou_same: float = 0.95
                     }
                 )
 
-        for rid, a in after_regions.items():
-            if rid not in before_regions:
+        for aid, a in after_regions.items():
+            if aid not in matched_after:
                 changes.append(
                     {
                         "task_id": task_id,
@@ -206,11 +245,17 @@ def main_export_import() -> None:
 def main_diff() -> None:
     parser = argparse.ArgumentParser(description="Generate review_changes.jsonl from Label Studio reviewed export.")
     parser.add_argument("--reviewed-export", type=Path, required=True)
+    parser.add_argument("--import-json", type=Path, default=None)
     parser.add_argument("--out", type=Path, default=Path("artifacts/review_changes.jsonl"))
     args = parser.parse_args()
 
     reviewed = json.loads(args.reviewed_export.read_text(encoding="utf-8"))
-    changes = diff_label_studio_review(reviewed)
+    import_tasks = (
+        json.loads(args.import_json.read_text(encoding="utf-8"))
+        if args.import_json and args.import_json.exists()
+        else None
+    )
+    changes = diff_label_studio_review(reviewed, import_tasks=import_tasks)
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8") as fh:
         for ch in changes:

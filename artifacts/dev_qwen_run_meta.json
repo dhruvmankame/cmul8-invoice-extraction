@@ -1,0 +1,14 @@
+{
+  "mode": "qwen2_5_vl_3b",
+  "model_version": "qwen2_5_vl_3b_tesseract_grounded_v1",
+  "split": "dev",
+  "manifest_path": "artifacts/split_manifest.json",
+  "manifest_sha256": "591ee76a6c5dc27aa0b03c62da88243420f87493035e39b9cefe4ddd707941ab",
+  "git_commit": "9bd2a59",
+  "attempted": 200,
+  "completed": 200,
+  "failed": 0,
+  "elapsed_seconds": 1017.73,
+  "peak_gpu_memory_mb": 7480.7,
+  "errors_sample": []
+}

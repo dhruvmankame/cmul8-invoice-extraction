@@ -1,0 +1,19 @@
+{
+  "mode": "improved",
+  "model_version": "improved_layout_reranker_v2",
+  "split": "dev",
+  "manifest_path": "artifacts/split_manifest.json",
+  "manifest_sha256": "591ee76a6c5dc27aa0b03c62da88243420f87493035e39b9cefe4ddd707941ab",
+  "git_commit": "9bd2a59",
+  "attempted": 200,
+  "completed": 200,
+  "failed": 0,
+  "elapsed_seconds": 21.565,
+  "peak_cpu_memory_mb": 17.54,
+  "peak_gpu_memory_mb": 0.0,
+  "outputs": {
+    "extractions": "artifacts/dev_improved_extractions.jsonl",
+    "proposals": "artifacts/dev_improved_proposals.jsonl"
+  },
+  "errors_sample": []
+}

@@ -1,0 +1,143 @@
+{
+  "split": "dev",
+  "manifest_path": "artifacts/split_manifest.json",
+  "manifest_sha256": "591ee76a6c5dc27aa0b03c62da88243420f87493035e39b9cefe4ddd707941ab",
+  "git_commit": "9bd2a59",
+  "iou_threshold": 0.5,
+  "documents": {
+    "expected": 200,
+    "present_in_extractions": 200,
+    "failed_or_missing_pdf": 0,
+    "scored_against_reference": 200
+  },
+  "value_metrics": {
+    "micro": {
+      "precision": 0.5705,
+      "recall": 0.4322,
+      "f1": 0.4918,
+      "correct": 271,
+      "incorrect": 204,
+      "missed": 356
+    },
+    "per_field": {
+      "invoice_number": {
+        "precision": 0.5906,
+        "recall": 0.3846,
+        "f1": 0.4658,
+        "correct": 75,
+        "incorrect": 52,
+        "missed": 120
+      },
+      "purchase_order_number": {
+        "precision": 0.2308,
+        "recall": 0.1333,
+        "f1": 0.169,
+        "correct": 6,
+        "incorrect": 20,
+        "missed": 39
+      },
+      "invoice_date": {
+        "precision": 0.7286,
+        "recall": 0.5231,
+        "f1": 0.609,
+        "correct": 102,
+        "incorrect": 38,
+        "missed": 93
+      },
+      "due_date": {
+        "precision": 0.6429,
+        "recall": 0.3214,
+        "f1": 0.4286,
+        "correct": 9,
+        "incorrect": 5,
+        "missed": 19
+      },
+      "total_amount": {
+        "precision": 0.4641,
+        "recall": 0.5917,
+        "f1": 0.5201,
+        "correct": 71,
+        "incorrect": 82,
+        "missed": 49
+      },
+      "total_tax": {
+        "precision": 0.5333,
+        "recall": 0.1818,
+        "f1": 0.2712,
+        "correct": 8,
+        "incorrect": 7,
+        "missed": 36
+      }
+    }
+  },
+  "joint_value_location_metrics": {
+    "micro": {
+      "precision": 0.3747,
+      "recall": 0.2839,
+      "f1": 0.323,
+      "correct": 178,
+      "incorrect": 297,
+      "missed": 449
+    },
+    "per_field": {
+      "invoice_number": {
+        "precision": 0.3937,
+        "recall": 0.2564,
+        "f1": 0.3106,
+        "correct": 50,
+        "incorrect": 77,
+        "missed": 145
+      },
+      "purchase_order_number": {
+        "precision": 0.1538,
+        "recall": 0.0889,
+        "f1": 0.1127,
+        "correct": 4,
+        "incorrect": 22,
+        "missed": 41
+      },
+      "invoice_date": {
+        "precision": 0.5714,
+        "recall": 0.4103,
+        "f1": 0.4776,
+        "correct": 80,
+        "incorrect": 60,
+        "missed": 115
+      },
+      "due_date": {
+        "precision": 0.5714,
+        "recall": 0.2857,
+        "f1": 0.381,
+        "correct": 8,
+        "incorrect": 6,
+        "missed": 20
+      },
+      "total_amount": {
+        "precision": 0.2026,
+        "recall": 0.2583,
+        "f1": 0.2271,
+        "correct": 31,
+        "incorrect": 122,
+        "missed": 89
+      },
+      "total_tax": {
+        "precision": 0.3333,
+        "recall": 0.1136,
+        "f1": 0.1695,
+        "correct": 5,
+        "incorrect": 10,
+        "missed": 39
+      }
+    }
+  },
+  "collection_breakdown": {
+    "unknown": {
+      "precision": 0.5705,
+      "recall": 0.4322,
+      "f1": 0.4918,
+      "correct": 271,
+      "incorrect": 204,
+      "missed": 356
+    }
+  }
+}
