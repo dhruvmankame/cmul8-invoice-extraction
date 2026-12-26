@@ -1,0 +1,22 @@
+{
+  "mode": "qwen_vlm",
+  "model_id": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "model_version": "qwen2_5_vl_3b_tesseract_grounded_v1",
+  "model_license": "Apache-2.0",
+  "total_parameters": 3754622976,
+  "split": "test",
+  "manifest_path": "artifacts/split_manifest.json",
+  "manifest_sha256": "591ee76a6c5dc27aa0b03c62da88243420f87493035e39b9cefe4ddd707941ab",
+  "git_commit": "2b62935",
+  "attempted": 150,
+  "completed": 150,
+  "failed": 0,
+  "elapsed_seconds": 1362.236,
+  "peak_cpu_memory_mb": 97.31,
+  "peak_gpu_memory_mb": 7466.38,
+  "outputs": {
+    "extractions": "artifacts/test_qwen_extractions.jsonl",
+    "proposals": "artifacts/test_qwen_proposals.jsonl"
+  },
+  "errors_sample": []
+}
