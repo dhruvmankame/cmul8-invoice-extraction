@@ -160,7 +160,7 @@ def diff_label_studio_review(
                         continue
                     iou = compute_iou(b["box"], cand["box"]) if (b["box"] and cand["box"]) else 0.0
                     same_v = (b["value"] or "").strip() == (cand["value"] or "").strip()
-                    if iou >= 0.30 or same_v:
+                    if iou >= 0.30:
                         score = iou + (0.5 if same_v else 0.0)
                         if score > best_score:
                             best_score = score
